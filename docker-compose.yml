@@ -17,11 +17,11 @@ services:
       - target: 80
         published: 80
         protocol: tcp
-        mode: host
+        # mode: host # swarm-mode only
       - target: 443
         published: 443
         protocol: tcp
-        mode: host
+        # mode: host # swarm-mode only
     environment:
       TZ:
       CF_DNS_API_TOKEN:
@@ -307,5 +307,5 @@ services:
     volumes:
       - ${DATA_DIR}/ntfy:/var/lib/ntfy
     labels:
-      traefik.http.routers.ntfy.middlewares: test-auth@docker
+      # traefik.http.routers.ntfy.middlewares: test-auth@docker
       traefik.http.services.ntfy.loadbalancer.server.port: 80
