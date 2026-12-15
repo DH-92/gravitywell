@@ -82,11 +82,14 @@ services:
       COOKIE_DOMAIN: ${DOMAINNAME}
       INSECURE_COOKIE: "false"
       LOG_LEVEL: info
-      # Public calendar feeds only (the feeds still require the app's apikey query param)
-      RULE_SONARR_CAL_ACTION: allow
-      RULE_SONARR_CAL_RULE: "Host(`sonarr.${DOMAINNAME}`) && Path(`/feed/v3/calendar/Sonarr.ics`)"
-      RULE_RADARR_CAL_ACTION: allow
-      RULE_RADARR_CAL_RULE: "Host(`radarr.${DOMAINNAME}`) && Path(`/feed/v3/calendar/Radarr.ics`)"
+      LIFETIME: 2592000 # ONE MONTH
+    # Public calendar feeds only (the feeds still require the app's apikey query param).
+    # Rules must be CLI flags (or a config file) — traefik-forward-auth does not read rules from env vars.
+    command:
+      - "--rule.sonarrcal.action=allow"
+      - "--rule.sonarrcal.rule=Host(`sonarr.${DOMAINNAME}`) && PathPrefix(`/feed/v3/calendar/`)"
+      - "--rule.radarrcal.action=allow"
+      - "--rule.radarrcal.rule=Host(`radarr.${DOMAINNAME}`) && PathPrefix(`/feed/v3/calendar/`)"
     labels:
       traefik.http.services.auth.loadbalancer.server.port: 4181
       traefik.http.middlewares.google-auth.forwardauth.address: http://auth:4181
@@ -309,3 +312,4 @@ services:
     labels:
       traefik.http.routers.ntfy.middlewares: test-auth@docker
       traefik.http.services.ntfy.loadbalancer.server.port: 80
+
