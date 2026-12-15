@@ -1,5 +1,3 @@
-# version: "3.9"
-
 networks:
   public:
     name: public
@@ -7,7 +5,7 @@ networks:
     external: true
 
 services:
-## Network Proxy
+  ## Network Proxy
   traefik:
     image: traefik:latest
     restart: always
@@ -21,7 +19,6 @@ services:
       - target: 443
         published: 443
         protocol: tcp
-        # mode: host # swarm-mode only
     environment:
       TZ:
       CF_DNS_API_TOKEN:
@@ -95,10 +92,10 @@ services:
       traefik.http.middlewares.google-auth.forwardauth.address: http://auth:4181
       traefik.http.middlewares.google-auth.forwardauth.authResponseHeaders: X-Forwarded-User
       traefik.http.routers.auth.middlewares: google-auth@docker
+
   ############################# DOWNLOADERS
 
   qbit:
-    # image: "linuxserver/qbittorrent"
     image: "ghcr.io/hotio/qbittorrent"
     restart: always
     networks:
@@ -238,7 +235,6 @@ services:
           memory: 6G
           cpus: "3"
 
-
   wtac:
     build:
       context: ./wtac/wtac-app
@@ -310,6 +306,5 @@ services:
     volumes:
       - ${DATA_DIR}/ntfy:/var/lib/ntfy
     labels:
-      # traefik.http.routers.ntfy.middlewares: test-auth@docker
       traefik.http.services.ntfy.loadbalancer.server.port: 80
 
